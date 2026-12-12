@@ -1,0 +1,571 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ANNIV PARTY 🎮</title>
+<style>
+:root {
+ --bg:#f5f3fa;
+ --card:#ffffff;
+ --text:#191522;
+ --purple:#8755d9;
+ --pink:#e6b9ff;
+ --black:#211c2b;
+ --muted:#777080;
+}
+* {box-sizing:border-box}
+body {
+ margin:0;
+ background:var(--bg);
+ color:var(--text);
+ font-family:Arial,sans-serif;
+}
+header {
+ background:var(--black);
+ color:white;
+ padding:25px 20px;
+ text-align:center;
+}
+header h1 {
+ color:#d5a5ff;
+ font-size:30px;
+ margin:5px;
+}
+header p {color:#ded6e9}
+nav {
+ display:flex;
+ gap:8px;
+ padding:12px;
+ background:white;
+ overflow-x:auto;
+ position:sticky;
+ top:0;
+ z-index:5;
+ box-shadow:0 3px 12px #0001;
+}
+nav button {
+ flex:1;
+ min-width:90px;
+ border:0;
+ border-radius:12px;
+ padding:12px 8px;
+ background:#eee9f7;
+ color:#30263e;
+ font-weight:bold;
+ cursor:pointer;
+}
+nav button.active {
+ background:var(--purple);
+ color:white;
+}
+main {
+ max-width:900px;
+ margin:auto;
+ padding:18px;
+}
+.page {display:none}
+.page.active {display:block}
+.card {
+ background:var(--card);
+ padding:20px;
+ border-radius:18px;
+ margin-bottom:16px;
+ box-shadow:0 4px 18px #24133c12;
+}
+h2 {color:var(--purple)}
+h3 {margin-bottom:8px}
+input,textarea {
+ width:100%;
+ padding:13px;
+ border:1px solid #d9cce9;
+ border-radius:11px;
+ font-size:15px;
+ margin:7px 0;
+ background:white;
+ color:#211c2b;
+}
+textarea {min-height:130px;resize:vertical}
+.btn {
+ border:0;
+ background:var(--purple);
+ color:white;
+ padding:12px 17px;
+ border-radius:11px;
+ font-weight:bold;
+ cursor:pointer;
+ margin:5px 3px 5px 0;
+}
+.btn.dark {background:var(--black)}
+.btn.light {background:#eee5fa;color:#54318b}
+.btn.danger {background:#c64e70}
+button:active {transform:scale(.98)}
+.item {
+ display:flex;
+ align-items:center;
+ gap:10px;
+ padding:12px;
+ background:#f6f2fb;
+ border-radius:11px;
+ margin:8px 0;
+}
+.item input {width:20px;margin:0}
+.item span {flex:1}
+.item.done span {
+ text-decoration:line-through;
+ color:var(--muted);
+}
+.small {color:var(--muted);font-size:13px}
+.message {
+ background:#f2eafb;
+ border-radius:13px;
+ padding:13px;
+ margin:10px 0;
+ overflow-wrap:anywhere;
+}
+.message small {color:var(--muted)}
+.recipe img {
+ width:100%;
+ max-width:320px;
+ border-radius:15px;
+}
+.recipe li {margin:9px 0}
+.welcome {
+ background:linear-gradient(135deg,#211c2b,#7043b3);
+ color:white;
+ border-radius:20px;
+ padding:25px;
+}
+.welcome h2 {color:#e2c1ff;font-size:27px}
+.welcome p {line-height:1.6}
+.stats {
+ display:grid;
+ grid-template-columns:repeat(2,1fr);
+ gap:10px;
+}
+.stat {
+ background:#eee5fa;
+ padding:16px;
+ border-radius:14px;
+ text-align:center;
+}
+.stat strong {
+ display:block;
+ color:var(--purple);
+ font-size:25px;
+}
+footer {
+ text-align:center;
+ padding:25px;
+ color:var(--muted);
+}
+@media(min-width:650px) {
+ .stats {grid-template-columns:repeat(4,1fr)}
+}
+</style>
+</head>
+<body>
+
+<header>
+<h1>🎮 ANNIV PARTY 🎀</h1>
+<p>Ton univers anniversaire kawaii gaming</p>
+</header>
+
+<nav>
+<button class="active" onclick="showPage('home',this)">🏠 Accueil</button>
+<button onclick="showPage('check',this)">✅ Checklist</button>
+<button onclick="showPage('messages',this)">💬 Messages</button>
+<button onclick="showPage('notes',this)">📝 Notes</button>
+<button onclick="showPage('images',this)">📸 Images</button>
+<button onclick="showPage('recipes',this)">🍰 Recettes</button>
+</nav>
+
+<main>
+
+<!-- ACCUEIL -->
+<section id="home" class="page active">
+<div class="welcome">
+<h2>Bienvenue dans ton QG ! 💜</h2>
+<p>Organise ton anniversaire, note tes idées, trouve des recettes et prépare une fête incroyable !</p>
+<button class="btn" onclick="showPage('check')">Commencer l'organisation →</button>
+</div>
+
+<div class="card">
+<h2>✨ Ton tableau de bord</h2>
+<div class="stats">
+<div class="stat"><strong id="taskCount">0</strong>Tâches</div>
+<div class="stat"><strong id="doneCount">0</strong>Terminées</div>
+<div class="stat"><strong id="messageCount">0</strong>Messages</div>
+<div class="stat"><strong id="noteCount">0</strong>Notes</div>
+</div>
+</div>
+
+<div class="card">
+<h2>🎀 Raccourcis</h2>
+<button class="btn" onclick="showPage('check')">Ma checklist</button>
+<button class="btn" onclick="showPage('recipes')">Chercher une recette</button>
+<button class="btn" onclick="showPage('images')">Trouver des images</button>
+</div>
+</section>
+
+<!-- CHECKLIST -->
+<section id="check" class="page">
+<div class="card">
+<h2>✅ Ma checklist anniversaire</h2>
+<p class="small">Ajoute tes tâches, coche-les et supprime celles dont tu n'as plus besoin.</p>
+<input id="newTask" placeholder="Écris une chose à faire...">
+<button class="btn" onclick="addTask()">+ Ajouter une tâche</button>
+<div id="tasks"></div>
+<p id="progress"></p>
+</div>
+</section>
+
+<!-- MESSAGES -->
+<section id="messages" class="page">
+<div class="card">
+<h2>💬 Mon mini espace messages</h2>
+<p class="small">Écris des messages, des idées ou des rappels. Ils sont conservés sur cet appareil.</p>
+<input id="author" placeholder="Ton prénom ou pseudo">
+<textarea id="messageText" placeholder="Écris ton message..."></textarea>
+<button class="btn" onclick="addMessage()">Envoyer le message</button>
+<div id="messageList"></div>
+</div>
+</section>
+
+<!-- NOTES -->
+<section id="notes" class="page">
+<div class="card">
+<h2>📝 Mon mini document</h2>
+<p class="small">Un espace libre pour écrire toutes tes idées. Tes notes sont enregistrées automatiquement sur cet appareil.</p>
+<textarea id="document" placeholder="Écris ici tes idées, ton planning, tes listes, ton budget..."></textarea>
+<p id="saved" class="small">Sauvegarde automatique activée 💜</p>
+<button class="btn light" onclick="downloadNotes()">Télécharger mes notes</button>
+</div>
+</section>
+
+<!-- IMAGES -->
+<section id="images" class="page">
+<div class="card">
+<h2>📸 Recherche de photos</h2>
+<p>Écris ce que tu veux voir et trouve des inspirations en images.</p>
+<input id="imageSearch" placeholder="Ex : déco gaming violet et noir">
+<button class="btn" onclick="searchImages()">🔎 Chercher des photos</button>
+</div>
+
+<div class="card">
+<h2>🎨 Générateur d'idées d'images</h2>
+<p class="small">Prépare une description pour créer une image avec ChatGPT.</p>
+<textarea id="imagePrompt" placeholder="Ex : une décoration d'anniversaire kawaii gaming, violet, noir et blanc..."></textarea>
+<button class="btn" onclick="generateImagePrompt()">✨ Préparer mon image</button>
+<p id="imageStatus" class="small"></p>
+<p class="small">La création se fait dans ChatGPT : cette page prépare ton texte et ouvre ChatGPT, elle ne génère pas directement l'image.</p>
+</div>
+</section>
+
+<!-- RECETTES -->
+<section id="recipes" class="page">
+<div class="card">
+<h2>🍰 Mon moteur de recettes</h2>
+<p>Tu peux chercher une recette de presque tout : gâteau, crêpes, cookies, pizza, pâtes...</p>
+<input id="recipeSearch" placeholder="Ex : recette de cookies">
+<button class="btn" onclick="searchRecipe()">🔎 Afficher ma recette</button>
+<div id="recipeResult"></div>
+</div>
+</section>
+
+</main>
+
+<footer>
+ANNIV PARTY 🎮 • Kawaii Gaming 💜
+</footer>
+
+<script>
+const $ = id => document.getElementById(id);
+
+function load(key, fallback) {
+ try {
+  return JSON.parse(localStorage.getItem(key)) ?? fallback;
+ } catch(e) { return fallback; }
+}
+function save(key,value) {
+ localStorage.setItem(key,JSON.stringify(value));
+}
+
+function showPage(id,button) {
+ document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+ $(id).classList.add('active');
+ document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
+ if(button) button.classList.add('active');
+ else {
+  const index={home:0,check:1,messages:2,notes:3,images:4,recipes:5}[id];
+  document.querySelectorAll('nav button')[index].classList.add('active');
+ }
+ window.scrollTo(0,0);
+}
+
+// CHECKLIST
+let tasks=load('annivTasks',[
+ {name:'Préparer les invitations',done:false},
+ {name:'Choisir la décoration',done:false},
+ {name:'Préparer les jeux',done:false},
+ {name:'Prévoir les cadeaux',done:false},
+ {name:'Préparer le gâteau',done:false}
+]);
+
+function renderTasks() {
+ $('tasks').innerHTML='';
+ tasks.forEach((t,i)=>{
+  const div=document.createElement('div');
+  div.className='item'+(t.done?' done':'');
+  const cb=document.createElement('input');
+  cb.type='checkbox';
+  cb.checked=t.done;
+  cb.onchange=()=>{
+   tasks[i].done=cb.checked;
+   save('annivTasks',tasks);
+   renderTasks();
+  };
+  const span=document.createElement('span');
+  span.textContent=t.name;
+  const del=document.createElement('button');
+  del.className='btn danger';
+  del.textContent='✕';
+  del.onclick=()=>{
+   tasks.splice(i,1);
+   save('annivTasks',tasks);
+   renderTasks();
+  };
+  div.append(cb,span,del);
+  $('tasks').appendChild(div);
+ });
+ const done=tasks.filter(t=>t.done).length;
+ $('progress').textContent=`${done} tâche(s) terminée(s) sur ${tasks.length}.`;
+ $('taskCount').textContent=tasks.length;
+ $('doneCount').textContent=done;
+}
+function addTask() {
+ const name=$('newTask').value.trim();
+ if(!name)return;
+ tasks.push({name,done:false});
+ save('annivTasks',tasks);
+ $('newTask').value='';
+ renderTasks();
+}
+$('newTask').addEventListener('keydown',e=>{
+ if(e.key==='Enter')addTask();
+});
+
+// MESSAGES
+let messages=load('annivMessages',[]);
+function renderMessages() {
+ $('messageList').innerHTML='';
+ messages.forEach((m,i)=>{
+  const div=document.createElement('div');
+  div.className='message';
+  const title=document.createElement('strong');
+  title.textContent=m.author;
+  const date=document.createElement('small');
+  date.textContent=' • '+m.date;
+  const content=document.createElement('p');
+  content.textContent=m.text;
+  const del=document.createElement('button');
+  del.className='btn light';
+  del.textContent='Supprimer';
+  del.onclick=()=>{
+   messages.splice(i,1);
+   save('annivMessages',messages);
+   renderMessages();
+  };
+  div.append(title,date,content,del);
+  $('messageList').appendChild(div);
+ });
+ $('messageCount').textContent=messages.length;
+}
+function addMessage() {
+ const text=$('messageText').value.trim();
+ if(!text)return;
+ messages.unshift({
+  author:$('author').value.trim()||'Invité',
+  text,
+  date:new Date().toLocaleDateString('fr-FR')
+ });
+ save('annivMessages',messages);
+ $('messageText').value='';
+ renderMessages();
+}
+
+// NOTES
+$('document').value=localStorage.getItem('annivDocument')||'';
+$('document').addEventListener('input',()=>{
+ localStorage.setItem('annivDocument',$('document').value);
+ $('saved').textContent='Notes enregistrées 💜';
+});
+function downloadNotes() {
+ const blob=new Blob([$('document').value],{type:'text/plain'});
+ const url=URL.createObjectURL(blob);
+ const a=document.createElement('a');
+ a.href=url;
+ a.download='mes-notes-anniversaire.txt';
+ a.click();
+ URL.revokeObjectURL(url);
+}
+
+// PHOTOS
+function searchImages() {
+ const q=$('imageSearch').value.trim();
+ if(!q)return;
+ window.open('https://www.google.com/search?tbm=isch&q='+encodeURIComponent(q),'_blank');
+}
+function generateImagePrompt() {
+ const prompt=$('imagePrompt').value.trim();
+ if(!prompt)return;
+ const full='Crée une image originale pour un anniversaire dans un style kawaii gaming, avec une ambiance élégante violet, blanc et noir. Voici ma demande : '+prompt;
+ if(navigator.clipboard && navigator.clipboard.writeText) {
+  navigator.clipboard.writeText(full).then(()=>{
+   $('imageStatus').textContent='Description copiée ! Colle-la dans ChatGPT pour créer ton image.';
+   window.open('https://chatgpt.com/','_blank');
+  }).catch(()=>{
+   $('imageStatus').textContent='Ouvre ChatGPT et copie cette description : '+full;
+  });
+ } else {
+  $('imageStatus').textContent='Copie cette description dans ChatGPT : '+full;
+ }
+}
+
+// RECETTES
+const basicRecipes={
+ 'crepes':{
+  name:'Crêpes',
+  ingredients:['250 g de farine','4 œufs','50 cl de lait','50 g de beurre','1 pincée de sel'],
+  steps:['Mélange la farine et les œufs.','Ajoute le lait progressivement.','Ajoute le beurre fondu et le sel.','Laisse reposer la pâte si possible.','Fais cuire les crêpes avec l’aide d’un adulte.']
+ },
+ 'cookies':{
+  name:'Cookies',
+  ingredients:['200 g de farine','100 g de beurre','100 g de sucre','1 œuf','100 g de pépites de chocolat'],
+  steps:['Mélange le beurre et le sucre.','Ajoute l’œuf et la farine.','Incorpore les pépites.','Forme des petites boules.','Fais cuire environ 10 à 12 minutes à 180 °C avec un adulte.']
+ },
+ 'pancakes':{
+  name:'Pancakes',
+  ingredients:['200 g de farine','2 œufs','25 cl de lait','1 sachet de levure','30 g de sucre'],
+  steps:['Mélange la farine, le sucre et la levure.','Ajoute les œufs et le lait.','Mélange jusqu’à obtenir une pâte homogène.','Fais cuire de petites portions dans une poêle avec un adulte.']
+ }
+};
+
+function normalize(s) {
+ return s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim();
+}
+
+function showBasicRecipe(r) {
+ $('recipeResult').innerHTML='';
+ const title=document.createElement('h3');
+ title.textContent='🍴 Recette : '+r.name;
+ const h1=document.createElement('h3');
+ h1.textContent='Ingrédients';
+ const ul=document.createElement('ul');
+ r.ingredients.forEach(x=>{
+  const li=document.createElement('li');
+  li.textContent=x;
+  ul.appendChild(li);
+ });
+ const h2=document.createElement('h3');
+ h2.textContent='Préparation';
+ const ol=document.createElement('ol');
+ r.steps.forEach(x=>{
+  const li=document.createElement('li');
+  li.textContent=x;
+  ol.appendChild(li);
+ });
+ $('recipeResult').append(title,h1,ul,h2,ol);
+}
+
+async function searchRecipe() {
+ const query=$('recipeSearch').value.trim();
+ if(!query)return;
+ const q=normalize(query);
+ const result=$('recipeResult');
+ result.innerHTML='Recherche de ta recette... 💜';
+
+ const key=Object.keys(basicRecipes).find(k=>q.includes(k));
+ if(key) {
+  showBasicRecipe(basicRecipes[key]);
+  return;
+ }
+
+ try {
+  const response=await fetch(
+   'https://www.themealdb.com/api/json/v1/1/search.php?s='+encodeURIComponent(query)
+  );
+  if(!response.ok)throw new Error('Erreur');
+  const data=await response.json();
+  if(!data.meals) {
+   result.innerHTML='';
+   const p=document.createElement('p');
+   p.textContent='Je ne trouve pas encore cette recette dans ma base. Essaie un autre nom ou consulte une recherche de recettes.';
+   const a=document.createElement('a');
+   a.href='https://www.google.com/search?q='+encodeURIComponent('recette '+query);
+   a.target='_blank';
+   a.rel='noopener';
+   a.textContent='Chercher cette recette sur Internet';
+   result.append(p,a);
+   return;
+  }
+  const meal=data.meals[0];
+  result.innerHTML='';
+  const title=document.createElement('h3');
+  title.textContent='🍴 '+meal.strMeal;
+  result.appendChild(title);
+  if(meal.strMealThumb) {
+   const img=document.createElement('img');
+   img.src=meal.strMealThumb;
+   img.alt=meal.strMeal;
+   img.className='recipe';
+   result.appendChild(img);
+  }
+  const h=document.createElement('h3');
+  h.textContent='Ingrédients';
+  result.appendChild(h);
+  const ul=document.createElement('ul');
+  for(let i=1;i<=20;i++) {
+   const ingredient=meal['strIngredient'+i];
+   const measure=meal['strMeasure'+i];
+   if(ingredient && ingredient.trim()) {
+    const li=document.createElement('li');
+    li.textContent=(measure||'')+' '+ingredient;
+    ul.appendChild(li);
+   }
+  }
+  result.appendChild(ul);
+  const h2=document.createElement('h3');
+  h2.textContent='Préparation';
+  result.appendChild(h2);
+  const p=document.createElement('p');
+  p.textContent=meal.strInstructions||'Instructions non disponibles.';
+  p.style.whiteSpace='pre-line';
+  result.appendChild(p);
+ } catch(e) {
+  result.innerHTML='';
+  const p=document.createElement('p');
+  p.textContent='La recherche automatique est indisponible pour le moment.';
+  const a=document.createElement('a');
+  a.href='https://www.google.com/search?q='+encodeURIComponent('recette '+query);
+  a.target='_blank';
+  a.rel='noopener';
+  a.textContent='Chercher cette recette sur Internet';
+  result.append(p,a);
+ }
+}
+
+$('recipeSearch').addEventListener('keydown',e=>{
+ if(e.key==='Enter')searchRecipe();
+});
+
+renderTasks();
+renderMessages();
+$('noteCount').textContent=$('document').value.trim()?1:0;
+$('document').addEventListener('input',()=>{
+ $('noteCount').textContent=$('document').value.trim()?1:0;
+});
+</script>
+</body>
+</html>
